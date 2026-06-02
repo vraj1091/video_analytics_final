@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EyeSpot - Premium Pitch Deck</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* Premium Deep Tech / Glassmorphism Theme */
+    :root {
+      --bg-dark: #050914;
+      --bg-card: rgba(14, 22, 45, 0.6);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f8faff;
+      --text-muted: #94a3b8;
+      --accent-cyan: #00f0ff;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --glow-cyan: rgba(0, 240, 255, 0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Scroll Snapping for Slide Feel */
+    .deck-container {
+      height: 100vh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+    }
+    
+    /* Background Elements */
+    .bg-glow-1 {
+      position: fixed; top: -10%; left: -5%; width: 50vw; height: 50vw;
+      background: radial-gradient(circle, var(--glow-cyan) 0%, transparent 70%);
+      pointer-events: none; z-index: 0; filter: blur(60px); opacity: 0.7;
+    }
+    .bg-glow-2 {
+      position: fixed; bottom: -20%; right: -10%; width: 60vw; height: 60vw;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+      pointer-events: none; z-index: 0; filter: blur(80px);
+    }
+
+    /* Slide Defaults */
+    .slide {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 5% 10%;
+      z-index: 1;
+    }
+
+    .slide-content {
+      width: 100%;
+      max-width: 1200px;
+      animation: fadeInUp 0.8s ease backwards;
+    }
+
+    .slide-number {
+      position: absolute;
+      bottom: 40px; right: 60px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--accent-cyan);
+      opacity: 0.5;
+      letter-spacing: 2px;
+    }
+
+    /* Typography */
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .tagline {
+      font-size: 1.5rem;
+      color: var(--accent-cyan);
+      font-weight: 500;
+      margin-bottom: 40px;
+      letter-spacing: 0.05em;
+    }
+
+    p {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .highlight { color: var(--accent-cyan); font-weight: 700; }
+    
+    /* Layouts */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 40px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 240, 255, 0.4);
+      box-shadow: 0 20px 40px rgba(0,0,0, 0.4), 0 0 20px rgba(0,240,255,0.1);
+    }
+    
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .glass-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #fff;
+    }
+
+    /* Ask Slide Specifics */
+    .ask-box {
+      text-align: center;
+      padding: 60px;
+      background: linear-gradient(180deg, rgba(14,22,45,0.8) 0%, rgba(5,9,20,0.9) 100%);
+      border: 1px solid var(--accent-cyan);
+      box-shadow: 0 0 50px rgba(0,240,255,0.1);
+      border-radius: 30px;
+    }
+    
+    .ask-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 6rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      line-height: 1;
+      margin: 20px 0;
+      text-shadow: 0 0 30px rgba(0,240,255,0.4);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Navigation Dots (Screen Only) */
+    .nav-dots {
+      position: fixed; right: 30px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 15px; z-index: 50;
+    }
+    .dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--glass-border); border: 1px solid transparent;
+      cursor: pointer; transition: 0.3s all;
+    }
+    .dot:hover { background: var(--accent-cyan); }
+    .dot.active { background: var(--accent-cyan); box-shadow: 0 0 10px var(--accent-cyan); }
+
+    /* Print Styles */
+    @media print {
+      body, .deck-container { overflow: visible; background: #fff; color: #000; height: auto; display: block; }
+      .bg-glow-1, .bg-glow-2, .nav-dots { display: none; }
+      .slide { 
+        height: 100vh; page-break-after: always; 
+        background: #fff; padding: 10%; display: flex; 
+        align-items: center; justify-content: center;
+      }
+      h1, h2, h3 { color: #000; text-shadow: none; background: none; -webkit-text-fill-color: #000; }
+      .tagline, .highlight, .ask-amount { color: #0f172a; text-shadow: none; }
+      p { color: #334155; }
+      .glass-card { background: #f8fafc; border: 1px solid #cbd5e1; box-shadow: none; }
+      .ask-box { background: #f8fafc; border: 2px solid #0f172a; box-shadow: none; }
+      .slide-number { color: #000; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Backgrounds -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- Navigation -->
+  <div class="nav-dots">
+    <a href="#slide1" class="dot"></a>
+    <a href="#slide2" class="dot"></a>
+    <a href="#slide3" class="dot"></a>
+    <a href="#slide4" class="dot"></a>
+    <a href="#slide5" class="dot"></a>
+    <a href="#slide6" class="dot"></a>
+    <a href="#slide7" class="dot"></a>
+  </div>
+
+  <div class="deck-container">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide" id="slide1">
+      <div class="slide-content" style="text-align: center;">
+        <div style="margin-bottom: 30px;">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </div>
+        <h1 style="text-align: center;">EyeSpot Vision Labs</h1>
+        <p class="tagline">Enterprise AI Video Analytics</p>
+        <p style="max-width: 600px; margin: 0 auto 50px;">Transforming passive CCTV networks into autonomous, real-time threat detection engines powered by next-generation computer vision.</p>
+        
+        <div class="glass-card" style="display: inline-block; padding: 20px 40px; border-radius: 100px;">
+          <span style="letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; font-weight: 700; color: var(--accent-cyan);">Pre-Seed Funding Round</span>
+        </div>
+      </div>
+      <div class="slide-number">01</div>
+    </section>
+
+    <!-- SLIDE 2: THE PROBLEM -->
+    <section class="slide" id="slide2">
+      <div class="slide-content">
+        <h2>Passive Security is <span class="highlight" style="color: #ef4444;">Failing</span></h2>
+        <p style="font-size: 1.3rem; margin-bottom: 50px;">The global retail security apparatus operates on 50-year-old logic.</p>
+        
+        <div class="grid-3">
+          <div class="glass-card">
+            <div class="card-icon">💸</div>
+            <h3>$100B Shrink Epidemic</h3>
+            <p>Retailers lose over $100 billion annually to theft. This is no longer an acceptable write-off—it’s an existential threat to retail margins.</p>
+          </div>
+          <div class="glass-card">
+            <div class="card-icon">🧠</div>
+            <h3>Human Limits</h3>
+            <p>Monitors watching 16+ feeds simultaneously lose focus after just 22 minutes, missing 95% of critical behavioral cues.</p>
+          </div>
+          <div class="glass-card">
+            <div class="card-icon">⏳</div>
+            <h3>Forensic vs Preventative</h3>
+            <p>Existing systems only provide recordings <em>after</em> a crime occurs. There is zero systematic preemptive intervention capability.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-number">02</div>
+    </section>
+
+    <!-- SLIDE 3: THE SOLUTION -->
+    <section class="slide" id="slide3">
+      <div class="slide-content">
+        <div class="grid-2">
+          <div>
+            <h2>The Autonomous <br><span class="highlight">AI Guard</span></h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px;">EyeSpot deploys a software-only inference layer directly onto existing camera infrastructure, providing sub-second threat intelligence.</p>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 20px;">
+              <li style="display: flex; align-items:flex-start; gap: 15px;">
+                <span style="color: var(--accent-cyan); font-size: 1.5rem;">❖</span>
+                <div>
+                  <h4 style="font-size: 1.2rem; color: #fff; margin-bottom: 5px;">Zero Hardware Required</h4>
+                  <p style="font-size: 1rem;">Hooks straight into standard RTSP camera feeds.</p>
+                </div>
+              </li>
+              <li style="display: flex; align-items:flex-start; gap: 15px;">
+                <span style="color: var(--accent-cyan); font-size: 1.5rem;">❖</span>
+                <div>
+                  <h4 style="font-size: 1.2rem; color: #fff; margin-bottom: 5px;">Real-Time Identification</h4>
+                  <p style="font-size: 1rem;">Detects weapons, shoplifting concealment, and zone breaches.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="glass-card" style="padding: 50px;">
+            <h3 style="color: var(--accent-cyan); text-align: center; margin-bottom: 30px;">Sub-1.5s Latency Alerts</h3>
+            <div style="background: rgba(0,0,0,0.5); padding: 20px; border-radius: 12px; border-left: 4px solid #ef4444; margin-bottom: 15px;">
+              <strong style="color: #ef4444; font-size: 0.9rem; letter-spacing: 1px;">CRITICAL ALERT</strong>
+              <p style="margin: 5px 0 0; color: #fff; font-size: 1rem;">Concealment detected. Camera 4 (Aisle 7).</p>
+            </div>
+            <div style="background: rgba(0,0,0,0.5); padding: 20px; border-radius: 12px; border-left: 4px solid var(--accent-cyan);">
+              <strong style="color: var(--accent-cyan); font-size: 0.9rem; letter-spacing: 1px;">OPERATIONAL ALERT</strong>
+              <p style="margin: 5px 0 0; color: #fff; font-size: 1rem;">High queue density. Open Register 3.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-number">03</div>
+    </section>
+
+    <!-- SLIDE 4: THE MOAT -->
+    <section class="slide" id="slide4">
+      <div class="slide-content">
+        <h2>Technology & <span class="highlight">The Moat</span></h2>
+        <p style="max-width: 800px; font-size: 1.2rem; margin-bottom: 50px;">Unlike single-frame detectors, we analyze continuous behavioral timelines to eliminate false positives.</p>
+        
+        <div class="grid-3">
+          <div class="glass-card">
+            <h3>YOLOv8 Core</h3>
+            <p>Industry-leading object & pose detection operating at ultra-high framerates natively on edge and cloud GPUs.</p>
+          </div>
+          <div class="glass-card">
+            <h3>ByteTrack Persistence</h3>
+            <p>We don't just see a person—we map their unique trajectory across 100+ overlapping camera fields simultaneously.</p>
+          </div>
+          <div class="glass-card">
+            <h3>Behavioral Policies</h3>
+            <p>Rules cross-reference object tracking with dynamic zonal layouts to confidently deduce intent (e.g., loitering vs browsing).</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-number">04</div>
+    </section>
+
+    <!-- SLIDE 5: BUSINESS MODEL -->
+    <section class="slide" id="slide5">
+      <div class="slide-content">
+        <h2>Business Model <span class="highlight">Scale</span></h2>
+        <p style="margin-bottom: 40px; font-size: 1.2rem;">Enterprise B2B SaaS designed for massive margins and frictionless distribution.</p>
+        
+        <div class="grid-2">
+          <div class="glass-card">
+            <h3 style="font-size: 2.5rem; color: var(--accent-cyan); font-family: 'Space Grotesk', sans-serif;">82%</h3>
+            <p style="color: #fff; font-size: 1.2rem; font-weight: 700;">Gross Margin at Scale</p>
+            <p style="margin-top: 15px;">By leveraging software-only inference and distributed architecture, hardware costs are eliminated.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="glass-card" style="padding: 30px;">
+              <h4 style="font-size: 1.2rem; color: #fff; margin-bottom: 5px;">$25–35 / Camera / Month</h4>
+              <p style="margin: 0; font-size: 1rem;">Predictable, recurring revenue strictly tied to footprint.</p>
+            </div>
+            <div class="glass-card" style="padding: 30px;">
+              <h4 style="font-size: 1.2rem; color: #fff; margin-bottom: 5px;">$28,000 MRR Target</h4>
+              <p style="margin: 0; font-size: 1rem;">Per average 100-location mid-market retail client.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-number">05</div>
+    </section>
+
+    <!-- SLIDE 6: THE CAP & MARKET -->
+    <section class="slide" id="slide6">
+      <div class="slide-content">
+        <h2 style="text-align: center;">Why <span class="highlight">Now?</span></h2>
+        <div class="grid-3" style="margin-top: 50px;">
+          <div class="glass-card" style="text-align: center;">
+            <div class="card-icon" style="color: var(--accent-cyan); font-size: 3rem;">📉</div>
+            <h3>Compute Crashed</h3>
+            <p>Processing power that cost $50,000 five years ago now runs on $1,500 edge nodes. Margins have finally aligned for physical AI.</p>
+          </div>
+          <div class="glass-card" style="text-align: center;">
+            <div class="card-icon" style="color: var(--accent-purple); font-size: 3rem;">🌐</div>
+            <h3>$85B Market</h3>
+            <p>TAM for global physical security is rapidly shifting budgets entirely away from hardware toward software intelligence.</p>
+          </div>
+          <div class="glass-card" style="text-align: center;">
+            <div class="card-icon" style="color: #ef4444; font-size: 3rem;">⚖️</div>
+            <h3>Shrink Tolerance Zero</h3>
+            <p>With brick-and-mortar economics stretched thin, proactive security is transitioning from a "nice-to-have" to absolute necessity.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-number">06</div>
+    </section>
+
+    <!-- SLIDE 7: THE ASK -->
+    <section class="slide" id="slide7">
+      <div class="slide-content ask-box">
+        <h2 style="font-size: 1.8rem; text-transform: uppercase; letter-spacing: 2px;">The Ask</h2>
+        <div class="ask-amount">$50,000</div>
+        <p style="font-size: 1.4rem; color: #fff; font-weight: 500; margin-bottom: 50px;">Pre-Seed Investment Round</p>
+        
+        <div class="grid-3" style="gap: 20px;">
+          <div>
+            <h4 style="font-size: 2rem; color: var(--accent-cyan); font-family: 'Space Grotesk', sans-serif;">45%</h4>
+            <p style="font-size: 1rem;">Engineering & R&D (Pipeline Hardening)</p>
+          </div>
+          <div>
+            <h4 style="font-size: 2rem; color: var(--accent-cyan); font-family: 'Space Grotesk', sans-serif;">35%</h4>
+            <p style="font-size: 1rem;">GTM Strategy & Retail Pilots</p>
+          </div>
+          <div>
+            <h4 style="font-size: 2rem; color: var(--accent-cyan); font-family: 'Space Grotesk', sans-serif;">20%</h4>
+            <p style="font-size: 1rem;">Operations, IP & Legal</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 60px;">
+          <a href="mailto:vrajr1091@gmail.com" style="display: inline-block; padding: 16px 40px; background: var(--accent-cyan); color: #000; text-decoration: none; font-weight: 800; border-radius: 100px; font-size: 1.1rem; transition: 0.3s transform;">Partner With Us →</a>
+        </div>
+      </div>
+      <div class="slide-number">07</div>
+    </section>
+
+  </div>
+
+  <script>
+    // Simple intersection observer to update nav dots
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          dots.forEach(dot => {
+            dot.classList.remove('active');
+            if (dot.getAttribute('href') === `#${id}`) {
+              dot.classList.add('active');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    slides.forEach(slide => observer.observe(slide));
+  </script>
+</body>
+</html>

@@ -30,6 +30,7 @@ services:
       ALLOW_PUBLIC_COMPANY_BOOTSTRAP: "false"
     volumes:
       - backend_alert_images:/app/alert_images
+      - backend_alert_videos:/app/alert_videos
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health || exit 1"]
       interval: 30s
@@ -51,3 +52,4 @@ services:
 volumes:
   postgres_data:
   backend_alert_images:
+  backend_alert_videos:

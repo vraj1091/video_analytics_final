@@ -15,5 +15,5 @@ Our competitive moat is built on two pillars:
 - **Our Proprietary Behavioral Pipeline:** We do not just detect an object; we map its coordinates over time across multiple camera overlaps (sharding). We combine tracking logic to deduce intent (e.g. loitering vs. browsing, unauthorized hand gestures for shoplifting).
 - **Extremely Low Latency Integration:** Real world value degrades by the second. If we alert a guard 60 seconds too late, the thief has left. Our sub-1.5s architecture is uniquely optimized for immediate response.
 
-## **The Raise: $1.5M Seed**
+## **The Raise: $50,000 USD Pre-Seed**
 We are looking for strategic partners who understand SaaS infrastructure and B2B enterprise sales cycles. This capital guarantees 18 months of runway dedicated to securing 5 massive retail pilot conversions, hardening the machine learning backbone, and unlocking recurring per-camera SaaS revenue.

@@ -71,6 +71,7 @@ services:
       CAMERA_RECONCILE_INTERVAL_SECONDS: ${CAMERA_RECONCILE_INTERVAL_SECONDS:-15}
     volumes:
       - worker_a_alert_images:/app/alert_images
+      - worker_a_alert_videos:/app/alert_videos
 
   worker-b:
     build:
@@ -93,6 +94,7 @@ services:
       CAMERA_RECONCILE_INTERVAL_SECONDS: ${CAMERA_RECONCILE_INTERVAL_SECONDS:-15}
     volumes:
       - worker_b_alert_images:/app/alert_images
+      - worker_b_alert_videos:/app/alert_videos
 
   worker-c:
     build:
@@ -115,6 +117,7 @@ services:
       CAMERA_RECONCILE_INTERVAL_SECONDS: ${CAMERA_RECONCILE_INTERVAL_SECONDS:-15}
     volumes:
       - worker_c_alert_images:/app/alert_images
+      - worker_c_alert_videos:/app/alert_videos
 
   frontend:
     build:
@@ -133,3 +136,6 @@ volumes:
   worker_a_alert_images:
   worker_b_alert_images:
   worker_c_alert_images:
+  worker_a_alert_videos:
+  worker_b_alert_videos:
+  worker_c_alert_videos:

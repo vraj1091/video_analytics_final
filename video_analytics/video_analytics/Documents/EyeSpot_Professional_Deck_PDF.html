@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EyeSpot pre-seed PDF Deck</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* VARIABLES */
+    :root {
+      --deep-navy: #0A1128;
+      --brand-blue: #1D4ED8;
+      --brand-light: #EFF6FF;
+      --text-gray: #334155;
+      --text-dark: #0F172A;
+      --accent-gold: #F59E0B;
+      --accent-red: #EF4444;
+      --border-color: #E2E8F0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      padding: 30px 0;
+      color: var(--text-dark);
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* SLIDE CONTAINER (A4 Landscape) */
+    .slide {
+      width: 297mm;
+      height: 210mm;
+      background: #FFFFFF;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      position: relative;
+      overflow: hidden;
+      padding: 16mm 20mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* PRINT RULES */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0 !important;
+      }
+      body {
+        margin: 0; padding: 0; background: #FFF; gap: 0;
+        width: 100%;
+      }
+      .no-print { display: none !important; }
+      .slide {
+        width: 100%;
+        height: 100vh;
+        box-shadow: none;
+        page-break-after: always;
+        page-break-inside: avoid;
+        margin: 0;
+        overflow: hidden;
+      }
+    }
+
+    /* TYPOGRAPHY */
+    h1 { font-size: 3rem; font-weight: 800; color: var(--deep-navy); line-height: 1.1; margin-bottom: 20px;}
+    h2 { font-size: 2.5rem; font-weight: 800; color: var(--deep-navy); margin-bottom: 10px;}
+    h3 { font-size: 1.4rem; font-weight: 700; color: var(--brand-blue); margin-bottom: 10px;}
+    p { font-size: 1.1rem; line-height: 1.6; color: var(--text-gray); }
+
+    .tagline { font-size: 1.4rem; font-weight: 500; color: var(--brand-blue); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px;}
+    .section-lead { font-size: 1.35rem; font-weight: 400; color: var(--text-gray); margin-bottom: 30px; max-width: 90%; }
+    
+    .slide-number { position: absolute; bottom: 15mm; right: 20mm; font-size: 1.2rem; font-weight: 800; color: var(--border-color); }
+    .slide-footer { position: absolute; bottom: 15mm; left: 20mm; font-size: 0.9rem; font-weight: 600; color: #94A3B8; display: flex; align-items: center; gap: 10px;}
+    .slide-footer .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-blue); }
+
+    /* LAYOUT UTILS */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; height: 100%; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    
+    .flex-col { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+    
+    /* COMPONENTS */
+    .card {
+      background: var(--brand-light);
+      border-left: 4px solid var(--brand-blue);
+      padding: 25px;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .metric-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .metric-val { font-size: 3.5rem; font-weight: 900; color: var(--deep-navy); display: block; line-height: 1; margin-bottom: 10px; }
+    .metric-label { font-size: 1rem; font-weight: 600; color: var(--text-gray); text-transform: uppercase; letter-spacing: 1px; }
+    
+    .list-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+    .list-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--brand-blue); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; margin-top: 3px;}
+    
+    /* DECORATIONS */
+    .accent-bar { width: 80px; height: 6px; background: var(--brand-blue); margin-bottom: 20px; border-radius: 3px; }
+    .bg-shape { position: absolute; right: -100px; top: -100px; width: 400px; height: 400px; background: var(--brand-light); border-radius: 50%; z-index: 0; }
+    .content-z { position: relative; z-index: 1; }
+    
+    /* PRINT BUTTON */
+    .print-btn {
+      position: fixed;
+      top: 20px; right: 20px;
+      background: var(--brand-blue); color: #fff;
+      border: none; padding: 15px 30px; border-radius: 8px;
+      font-size: 1.1rem; font-weight: 600; cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    .print-btn:hover { background: var(--deep-navy); }
+
+    /* TABLE */
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--border-color); }
+    th { background: #F1F5F9; font-weight: 700; color: var(--deep-navy); font-size: 0.9rem; text-transform: uppercase; }
+    td { font-size: 1.1rem; }
+    tr:last-child td { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+  <button class="print-btn no-print" onclick="window.print()">Export to PDF</button>
+
+  <!-- SLIDE 1: TITLE PAGE -->
+  <section class="slide">
+    <div class="bg-shape" style="width: 800px; height: 800px; right: -200px; top: -200px; background: var(--deep-navy);"></div>
+    <div class="grid-2 content-z">
+      <div class="flex-col">
+        <div class="tagline">EyeSpot Vision Labs</div>
+        <h1 style="font-size: 4rem;">The Autonomous AI Security Guard</h1>
+        <p style="font-size: 1.4rem; max-width: 90%;">Transforming passive CCTV networks into an active intelligence layer.</p>
+      </div>
+      <div class="flex-col" style="align-items: flex-end; text-align: right; color: white;">
+        <div style="background: rgba(255,255,255,0.1); padding: 40px; border-radius: 12px; border-left: 4px solid var(--brand-blue);">
+          <h2 style="color: white; font-size: 2rem; margin-bottom: 5px;">$50,000 USD</h2>
+          <p style="color: #CBD5E1; text-transform: uppercase; letter-spacing: 2px;">Pre-Seed Package</p>
+          <p style="color: #CBD5E1; margin-top: 10px; font-size: 1.1rem; font-weight: 500;">Founder: Vraj Patel</p>
+          <div style="margin-top: 20px; font-size: 1rem; color: #94A3B8;">Strictly Confidential</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: THE PROBLEM -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <h2>The Problem</h2>
+    <p class="section-lead">Many businesses depend on manual monitoring, disconnected devices, and delayed reporting, creating operational inefficiency.</p>
+    
+    <div class="grid-3" style="margin-top: 30px;">
+      <div class="card" style="border-left-color: var(--accent-red);">
+        <h3 style="color: var(--accent-red);">1. No Real-Time Visibility</h3>
+        <p>Manual monitoring creates delays, errors, and high dependency on staff. Decision-makers lack real-time visibility across locations or assets.</p>
+      </div>
+      <div class="card">
+        <h3>2. Disconnected Systems</h3>
+        <p>Existing solutions are often expensive, difficult to use, or pieced together with high-cost third-party systems that don't talk to each other.</p>
+      </div>
+      <div class="card">
+        <h3>3. Fragmented Experience</h3>
+        <p>Customers need one combined, customized system: devices, dashboard, analytics, alerts, and support, especially for smaller clients.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="dot"></div> EyeSpot Pre-Seed Deck</div>
+    <div class="slide-number">02</div>
+  </section>
+
+  <!-- SLIDE 3: THE SOLUTION -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <h2>The EyeSpot Solution</h2>
+    <p class="section-lead">An end-to-end managed service combining hardware devices at the client site with a powerful cloud-based software platform.</p>
+    
+    <div class="grid-2">
+      <div class="flex-col">
+        <div class="list-item">
+          <div class="list-icon">1</div>
+          <div>
+            <h3 style="margin-bottom: 5px;">Hardware Deployment</h3>
+            <p>Cameras, devices, and sensors installed at the client site for real-world data capture and monitoring.</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="list-icon">2</div>
+          <div>
+            <h3 style="margin-bottom: 5px;">Cloud Software & Analytics</h3>
+            <p>Dashboard, analytics, reports, and real-time alerts for easy decision-making and centralized control.</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="list-icon">3</div>
+          <div>
+            <h3 style="margin-bottom: 5px;">Managed Support</h3>
+            <p>Installation, onboarding, and ongoing maintenance for low-friction adoption and reliable performance.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="background: #F1F5F9; border-radius: 12px; padding: 40px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);">
+          <!-- Mockup visualization -->
+          <div style="background: white; border-radius: 8px; overflow: hidden; border: 1px solid #CBD5E1; margin-bottom: 15px;">
+            <div style="background: var(--deep-navy); padding: 10px 15px; color: white; font-weight: bold; font-size: 0.9rem;">EyeSpot Command Center</div>
+            <div style="padding: 20px; font-family: monospace; color: var(--text-gray); font-size: 1.1rem; line-height: 1.8;">
+              <span style="color: var(--accent-red); font-weight: bold;">[CRITICAL]</span> Aisle 4: Concealment Detected<br>
+              <span style="color: var(--brand-blue); font-weight: bold;">[WARNING]</span> Check-out 2: High Queue Density<br>
+              <span style="color: var(--accent-gold); font-weight: bold;">[SAFETY]</span> Loading Dock: PPE Helmet Absent<br>
+            </div>
+          </div>
+          <p style="text-align: center; font-size: 0.9rem; font-weight: 600; color: var(--text-gray);">Seamless WebSocket Dashboard Integration</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="dot"></div> EyeSpot Pre-Seed Deck</div>
+    <div class="slide-number">03</div>
+  </section>
+
+  <!-- SLIDE 4: THE PIPELINE -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <h2>Technology Moat: Timeline vs Frame</h2>
+    <p class="section-lead">Legacy systems view isolated video frames. EyeSpot tracks persistent movement over time, which radically eliminates false positives.</p>
+    
+    <div class="grid-3" style="align-items: stretch; margin-top: 40px;">
+      <div class="card" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <h1 style="color: var(--brand-blue); font-size: 4rem; margin-bottom: 10px;">YOLOv8</h1>
+        <h3>Edge AI Detection</h3>
+        <p style="font-size: 1rem;">Lightning-fast recognition of 80+ object classes including people, bags, weapons, and phones across 100+ concurrent cameras.</p>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--brand-blue);">+</p></div>
+      <div class="card" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <h1 style="color: var(--brand-blue); font-size: 4rem; margin-bottom: 10px;">ByteTrack</h1>
+        <h3>ID Persistence</h3>
+        <p style="font-size: 1rem;">Maintains persistent individual IDs even through occlusions. Maps coordinate trajectories to deduce "loitering" vs "shopping".</p>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="dot"></div> EyeSpot Pre-Seed Deck</div>
+    <div class="slide-number">04</div>
+  </section>
+
+  <!-- SLIDE 5: USE CASES -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <h2>Operational Use Cases</h2>
+    <p class="section-lead">A unified intelligence platform that serves Loss Prevention, Operations, and Safety teams simultaneously.</p>
+    
+    <div class="grid-3" style="margin-top: 30px;">
+      <div>
+        <h3 style="color: var(--accent-red); border-bottom: 2px solid var(--accent-red); padding-bottom: 10px; margin-bottom: 15px;">Loss Prevention & Security</h3>
+        <ul style="list-style-type: none; gap: 15px; display: flex; flex-direction: column; font-size: 1.1rem; color: var(--text-gray);">
+          <li>• Shoplifting concealment gestures</li>
+          <li>• Point-of-sale SWEETHEARTING</li>
+          <li>• Unauthorized zone entry alerts</li>
+          <li>• Real-time exposed weapon detection</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color: var(--brand-blue); border-bottom: 2px solid var(--brand-blue); padding-bottom: 10px; margin-bottom: 15px;">Operations Management</h3>
+        <ul style="list-style-type: none; gap: 15px; display: flex; flex-direction: column; font-size: 1.1rem; color: var(--text-gray);">
+          <li>• Checkout queue timeline density</li>
+          <li>• Store heatmaps & traffic flows</li>
+          <li>• Active vs Passive loitering</li>
+          <li>• Employee absence from counter</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color: var(--accent-gold); border-bottom: 2px solid var(--accent-gold); padding-bottom: 10px; margin-bottom: 15px;">Compliance & Safety</h3>
+        <ul style="list-style-type: none; gap: 15px; display: flex; flex-direction: column; font-size: 1.1rem; color: var(--text-gray);">
+          <li>• Phone usage in restricted zones</li>
+          <li>• PPE / Hard-hat detection</li>
+          <li>• Slip & fall identification</li>
+          <li>• Blocked fire exits tracking</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="dot"></div> EyeSpot Pre-Seed Deck</div>
+    <div class="slide-number">05</div>
+  </section>
+
+  <!-- SLIDE 6: COMPETITION -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <h2>Competitive Edge</h2>
+    <p class="section-lead">We hold a unique position bridging next-generation AI architecture with legacy enterprise infrastructure.</p>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="color: var(--brand-blue); background: var(--brand-light);">EyeSpot</th>
+          <th>Legacy VMS (eg. Milestone)</th>
+          <th>Boutique Gen-AI Cameras</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>System Approach</td>
+          <td style="background: var(--brand-light); font-weight: 600;">Managed Hardware + Software</td>
+          <td>Siloed Hardware & VMS</td>
+          <td>Expensive Proprietary Only</td>
+        </tr>
+        <tr>
+          <td>Shoplift Behavior Logic</td>
+          <td style="background: var(--brand-light); font-weight: 600;">Yes (Pose + Time sequence)</td>
+          <td>No</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Alert Latency</td>
+          <td style="background: var(--brand-light); font-weight: 600;">Sub 1.5 Seconds</td>
+          <td>30+ Seconds</td>
+          <td>5+ Seconds</td>
+        </tr>
+        <tr>
+          <td>Scalability Cost</td>
+          <td style="background: var(--brand-light); font-weight: 600;">Low ($25-35 / cam software)</td>
+          <td>High (Licensing + Server)</td>
+          <td>Extreme (Replacing all cams)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="slide-footer"><div class="dot"></div> EyeSpot Pre-Seed Deck</div>
+    <div class="slide-number">06</div>
+  </section>
+
+  <!-- SLIDE 7: MARKET -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <h2>Large & Accelerating Market</h2>
+    <p class="section-lead">Plummeting GPU compute costs have made AI inference commercially viable at exactly the moment retail shrink is hitting critical mass.</p>
+    
+    <div class="grid-3" style="margin-top: 50px;">
+      <div class="metric-card">
+        <span class="metric-label">Global TAM (2026)</span>
+        <span class="metric-val">$85B</span>
+        <p>Physical Security Market</p>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">SAM</span>
+        <span class="metric-val">$15B</span>
+        <p>Retail AI & Video Analytics</p>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">SOM (Target)</span>
+        <span class="metric-val">$250M</span>
+        <p>Mid-to-large Retail Chains</p>
+      </div>
+    </div>
+    
+    <p style="text-align: center; margin-top: 40px; font-size: 1.2rem; font-weight: 500; color: var(--brand-blue);">We are targeting multi-location enterprises where a 100-camera rollout equals a $28K+ MRR immediate contract.</p>
+    <div class="slide-footer"><div class="dot"></div> EyeSpot Pre-Seed Deck</div>
+    <div class="slide-number">07</div>
+  </section>
+
+  <!-- SLIDE 8: CASE STUDY -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <h2>Internal Architecture Simulation</h2>
+    <p class="section-lead">EyeSpot rigorously tested on a 24-camera simulated footprint running on existing IP feeds with zero new hardware required.</p>
+    
+    <div class="grid-2">
+      <div class="card" style="padding: 40px;">
+        <h3 style="font-size: 1.8rem; margin-bottom: 20px;">The Results</h3>
+        <ul style="list-style: none; font-size: 1.2rem; line-height: 2; color: var(--text-dark);">
+          <li><strong>Alert Delivery:</strong> &lt; 1.2 second latency</li>
+          <li><strong>Accuracy:</strong> 94%+ true positive logic</li>
+          <li><strong>Efficiency:</strong> 14+ management hours saved weekly</li>
+          <li><strong>Financials:</strong> Projected ROI breakeven at 4 months</li>
+        </ul>
+      </div>
+      <div>
+        <blockquote style="font-size: 1.5rem; font-weight: 300; font-style: italic; color: var(--deep-navy); border-left: 5px solid var(--text-gray); padding-left: 20px; line-height: 1.6;">
+          "The jump from seeing a recorded video to a real-time glowing red box around a suspect changes the entire dynamic. We went from recording the crime to having the opportunity to <strong>prevent</strong> it."
+        </blockquote>
+        <p style="margin-top: 20px; font-weight: bold; color: var(--text-gray);">— Core Value Proposition for Loss Prevention Officers</p>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="dot"></div> EyeSpot Pre-Seed Deck</div>
+    <div class="slide-number">08</div>
+  </section>
+
+  <!-- SLIDE 9: BUSINESS MODEL -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <h2>Business Model & Pricing</h2>
+    <p class="section-lead">Recurring annual revenue providing a full system as a managed service, ensuring predictability and high retention.</p>
+    
+    <div class="grid-2">
+      <div class="flex-col">
+        <h3 style="font-size: 1.5rem;">Annual Subscription Packages</h3>
+        <ul style="list-style: none; line-height: 1.8; font-size: 1.1rem; margin-bottom: 20px;">
+          <li>▶ <strong>Basic: $1,500/yr</strong> - Up to 4 devices, testing stage</li>
+          <li>▶ <strong style="color: var(--brand-blue);">Standard: $2,500/yr</strong> - Up to 8 devices, core package</li>
+          <li>▶ <strong>Premium: $4,000/yr</strong> - Up to 15 devices, advanced insights</li>
+          <li>▶ <strong>Enterprise: Custom</strong> - Multi-site, SLA, on-site support</li>
+        </ul>
+        <p style="font-size: 1rem; color: var(--text-gray);"><em>*Standard package ($2,500/yr approx. INR 2.36 lakh/yr) is the main target.</em></p>
+      </div>
+      <div class="metric-card" style="padding: 50px 30px; background: var(--deep-navy); color: white;">
+        <h3 style="color: var(--brand-light); border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 15px; margin-bottom: 20px;">Revenue Projections</h3>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+          <span style="font-size: 1.2rem;">Early (10 clients)</span>
+          <span style="font-size: 1.6rem; font-weight: 800; color: #38BDF8;">$25K</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+          <span style="font-size: 1.2rem;">Year 1 (20 clients)</span>
+          <span style="font-size: 1.6rem; font-weight: 800; color: #38BDF8;">$50K</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+          <span style="font-size: 1.2rem;">Growth (50 clients)</span>
+          <span style="font-size: 1.6rem; font-weight: 800; color: #38BDF8;">$125K</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 1.2rem;">Scale (100 clients)</span>
+          <span style="font-size: 1.6rem; font-weight: 800; color: #38BDF8;">$250K</span>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="dot"></div> EyeSpot Pre-Seed Deck</div>
+    <div class="slide-number">09</div>
+  </section>
+
+  <!-- SLIDE 10: ROADMAP & PILOTS -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <h2>12-Month Roadmap & Pilots</h2>
+    <p class="section-lead">Validating the system with real users before scaling to ensure predictable traction and product-market fit.</p>
+    
+    <div class="grid-2">
+      <div class="flex-col">
+        <h3 style="color: var(--brand-blue); margin-bottom: 15px;">Pilot Strategy</h3>
+        <ul style="list-style: none; gap: 15px; display: flex; flex-direction: column; font-size: 1.1rem; color: var(--text-gray);">
+          <li><strong>Months 1-3:</strong> Build MVP, assemble device prototypes, identify pilot partners.</li>
+          <li><strong>Months 4-6:</strong> Deploy 2-3 live pilot systems, train users, collect field data.</li>
+          <li><strong>Months 6-7:</strong> Evaluate performance, generate case studies and testimonials.</li>
+          <li><strong>Months 7-9:</strong> Convert pilots to paid annual contracts.</li>
+          <li><strong>Months 10-12:</strong> Build 20+ customer pipeline, prepare for scale.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="card" style="border-left-color: var(--accent-gold); padding: 30px;">
+          <h3 style="color: var(--accent-gold);">Unit Economics Framework</h3>
+          <ul style="list-style: none; font-size: 1.1rem; line-height: 2; color: var(--text-dark); margin-top: 15px;">
+            <li><strong>Target Margin:</strong> 50%-70% (post-hardware recovery)</li>
+            <li><strong>Payback Period:</strong> 15-18 months</li>
+            <li><strong>Retention Goal:</strong> 80%+ annual renewal</li>
+            <li><strong>Expansion:</strong> Upsell AI analytics & extra devices</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="dot"></div> EyeSpot Pre-Seed Deck</div>
+    <div class="slide-number">10</div>
+  </section>
+
+  <!-- SLIDE 11: THE ASK -->
+  <section class="slide" style="background: var(--deep-navy); color: white;">
+    <div class="accent-bar" style="background: var(--brand-light);"></div>
+    <h2 style="color: white;">The Investment Opportunity</h2>
+    <p class="section-lead" style="color: #94A3B8;">Funding to move from prototype to 12-month pilot deployments and validated recurring revenue.</p>
+    
+    <div class="grid-2" style="margin-top: 20px;">
+      <div class="flex-col">
+        <h1 style="color: var(--brand-light); font-size: 4.5rem; margin-bottom: 5px;">$50,000</h1>
+        <p style="font-size: 1.5rem; font-weight: 300; color: #38BDF8; margin-bottom: 20px;">Pre-Seed Round (12 Months)</p>
+        <p style="color: #CBD5E1; font-size: 1.1rem; line-height: 1.6;"><strong>Goal:</strong> Deploy 2-3 pilots, build 5-15 working units, reach 20+ paying customers, and prepare for a $200k+ round.</p>
+      </div>
+      <div>
+        <div style="background: rgba(255,255,255,0.05); padding: 25px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+          <h3 style="color: white; margin-bottom: 15px; font-size: 1.2rem;">Use of Funds Breakdown</h3>
+          <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; font-size: 1.05rem; color: #CBD5E1;">
+            <span style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">R&D and Product Planning</span>
+            <strong style="color: #38BDF8;">$9,000 (18%)</strong>
+            <span style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">Software Development</span>
+            <strong style="color: #38BDF8;">$9,000 (18%)</strong>
+            <span style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">Device & Hardware Dev</span>
+            <strong style="color: #38BDF8;">$8,000 (16%)</strong>
+            <span style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">Pilot Deployment</span>
+            <strong style="color: #38BDF8;">$8,000 (16%)</strong>
+            <span style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">Marketing and Sales</span>
+            <strong style="color: #38BDF8;">$5,000 (10%)</strong>
+            <span style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">Team and Operations</span>
+            <strong style="color: #38BDF8;">$5,000 (10%)</strong>
+            <span style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">Tools & Infrastructure</span>
+            <strong style="color: #38BDF8;">$3,000 (6%)</strong>
+            <span>Contingency Buffer</span>
+            <strong style="color: #38BDF8;">$3,000 (6%)</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="position: absolute; bottom: 20mm; left: 20mm; right: 20mm; display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+      <div style="font-size: 1.2rem; display: flex; gap: 30px;">
+        <span>vrajr1091@gmail.com</span>
+        <span>+91 91068 74601</span>
+      </div>
+      <div style="font-size: 1.5rem; font-weight: 800;">EyeSpot Vision Labs</div>
+    </div>
+  </section>
+
+</body>
+</html>

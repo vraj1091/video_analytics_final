@@ -225,7 +225,7 @@ According to the diagnostic, you have 3 users:
    - Status: Active
    - Use this one!
 
-2. **admin1@sunpharma.com** (Admin)
+2. **admin1@demo.com** (Admin)
    - Password: Unknown
    - Status: Active
    - Need to find password

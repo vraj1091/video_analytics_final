@@ -30,7 +30,7 @@ EyeSpot Video Analytics transforms existing IP camera networks into an autonomou
 ## Slide 5: Market Opportunity (TAM, SAM, SOM)
 * **TAM (Total Addressable Market):** $85 Billion (Global Physical Security Market 2026)
 * **SAM (Serviceable Addressable Market):** $15 Billion (Global Retail AI & Video Analytics Software)
-* **SOM (Serviceable Obtainable Market):** $250 Million (Targeting mid-to-large retail chains and high-security enterprise environments in North America/Europe over next 3 years)
+* **SOM (Serviceable Obtainable Market):** $250 Million (Targeting mid-to-large retail chains and high-security enterprise environments in Pan-India/APAC over next 3 years)
 
 ## Slide 6: Demo Proof Points (Insert Video/GIF links here)
 * **[Video] Shoplifting Prevention:** The exact second a customer conceals an item, the system tags the individual and alerts loss prevention.
@@ -60,7 +60,7 @@ EyeSpot Video Analytics transforms existing IP camera networks into an autonomou
 *(Gross Margin: 82% at scale using distributed inference architecture)*
 
 ## Slide 11: The Ask & Use of Funds
-**Raising:** $1.5M Seed Round
+**Raising:** $50,000 USD Pre-Seed Round
 * **45% Engineering & R&D:** Hardening the AI pipeline, achieving Zero False Positives, and optimizing GPU resource allocation.
 * **35% Sales & Marketing:** Activating GTM strategy, attending premier security trade shows (ISC West).
 * **20% Operations & Legal:** Securing IP, negotiating VMS partnerships.

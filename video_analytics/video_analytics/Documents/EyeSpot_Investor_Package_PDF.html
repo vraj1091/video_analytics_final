@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>EyeSpot Vision Labs — Pre-Seed Investor Brief 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+
+/* ─────────────────────────────────────────
+   TOKENS  — light + one navy accent only
+───────────────────────────────────────── */
+:root {
+  --navy:      #0d2342;
+  --navy-mid:  #1a3a62;
+  --navy-lite: #e8eef6;
+  --blue-rule: #2563a8;
+  --text:      #1a1a2e;
+  --body:      #374151;
+  --muted:     #6b7280;
+  --light:     #9ca3af;
+  --bg:        #ffffff;
+  --bg-alt:    #f8f9fb;
+  --border:    #e4e8ef;
+  --border-md: #cbd5e1;
+  --red:       #b91c1c;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:14.5px;}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#dce3ec;
+  color:var(--body);
+  line-height:1.65;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+/* ─────────────────────────────────────────
+   PRINT
+───────────────────────────────────────── */
+@media print{
+  @page{size:A4 portrait;margin:15mm 16mm;}
+  body{background:#fff;font-size:11pt;}
+  .screen-only{display:none!important;}
+  .doc{max-width:100%;box-shadow:none;margin:0;border-radius:0;}
+  .pb{page-break-before:always;break-before:page;}
+  .nopb{page-break-inside:avoid;break-inside:avoid;}
+  h2,h3{page-break-after:avoid;}
+}
+
+/* ─────────────────────────────────────────
+   SAVE BUTTON (screen only)
+───────────────────────────────────────── */
+.screen-only{
+  text-align:center;
+  padding:24px 0 10px;
+}
+.save-btn{
+  background:var(--navy);
+  color:#fff;
+  border:none;
+  padding:12px 34px;
+  border-radius:5px;
+  font-family:'Inter',sans-serif;
+  font-size:.85rem;
+  font-weight:600;
+  letter-spacing:.04em;
+  cursor:pointer;
+}
+.save-btn:hover{background:var(--navy-mid);}
+
+/* ─────────────────────────────────────────
+   DOCUMENT SHELL
+───────────────────────────────────────── */
+.doc{
+  max-width:794px;
+  margin:0 auto 40px;
+  background:var(--bg);
+  box-shadow:0 2px 30px rgba(0,0,0,.14);
+}
+
+/* ─────────────────────────────────────────
+   COVER
+───────────────────────────────────────── */
+.cover{
+  background:var(--navy);
+  color:#fff;
+  padding:56px 52px 48px;
+  position:relative;
+  overflow:hidden;
+}
+/* subtle geometric accent — top right */
+.cover::after{
+  content:'';
+  position:absolute;
+  width:260px;height:260px;
+  border:40px solid rgba(255,255,255,.04);
+  border-radius:50%;
+  top:-60px;right:-60px;
+}
+/* thin rule under logo row */
+.cover-rule{
+  width:36px;height:3px;
+  background:var(--blue-rule);
+  margin:20px 0 28px;
+}
+.cover-company{
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+  margin-bottom:8px;
+}
+.cover h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.35rem;
+  font-weight:800;
+  line-height:1.22;
+  color:#fff;
+  margin-bottom:14px;
+  max-width:520px;
+}
+.cover-sub{
+  font-size:.88rem;
+  color:rgba(255,255,255,.65);
+  max-width:480px;
+  line-height:1.7;
+  margin-bottom:44px;
+}
+.cover-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.12);
+  max-width:520px;
+  margin-bottom:44px;
+}
+.cs{
+  background:rgba(255,255,255,.05);
+  padding:18px 16px;
+  text-align:center;
+}
+.cs-val{
+  font-size:1.5rem;
+  font-weight:800;
+  color:#fff;
+  display:block;
+  line-height:1;
+  margin-bottom:5px;
+}
+.cs-lbl{
+  font-size:.6rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.45);
+}
+.cover-footer{
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:16px;
+}
+.cover-contact{
+  font-size:.78rem;
+  color:rgba(255,255,255,.6);
+  line-height:1.8;
+}
+.cover-contact a{color:rgba(255,255,255,.9);text-decoration:none;}
+.cover-badges{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+.badge{
+  font-size:.62rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.65);
+  padding:4px 12px;
+  border-radius:2px;
+}
+
+/* ─────────────────────────────────────────
+   BODY
+───────────────────────────────────────── */
+.body{padding:0 52px 52px;}
+
+/* ─────────────────────────────────────────
+   SECTION HEADERS
+───────────────────────────────────────── */
+.sec{padding-top:44px;}
+
+.sec-num{
+  font-size:.62rem;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--blue-rule);
+  margin-bottom:4px;
+}
+.sec h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.45rem;
+  font-weight:700;
+  color:var(--navy);
+  line-height:1.3;
+  margin-bottom:6px;
+  border-left:3px solid var(--blue-rule);
+  padding-left:12px;
+}
+.sec-lead{
+  font-size:.875rem;
+  color:var(--muted);
+  max-width:580px;
+  line-height:1.72;
+  margin-bottom:24px;
+  padding-left:15px;
+}
+
+.hr{height:1px;background:var(--border);margin-top:44px;}
+
+/* ─────────────────────────────────────────
+   INTRO BLOCK (executive summary)
+───────────────────────────────────────── */
+.intro-box{
+  background:var(--bg-alt);
+  border:1px solid var(--border);
+  border-left:3px solid var(--navy);
+  padding:22px 24px;
+  margin-bottom:22px;
+}
+.intro-box p{font-size:.875rem;color:var(--body);line-height:1.72;}
+
+/* ─────────────────────────────────────────
+   TWO / THREE COLUMN GRIDS
+───────────────────────────────────────── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+
+.info-card{
+  background:var(--bg-alt);
+  border:1px solid var(--border);
+  padding:18px 20px;
+}
+.info-card h3{
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--navy);
+  margin-bottom:7px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.info-card p{font-size:.8rem;color:var(--body);line-height:1.65;}
+
+/* ─────────────────────────────────────────
+   PROBLEM LIST
+───────────────────────────────────────── */
+.prob-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.prob-item{
+  display:flex;
+  gap:18px;
+  background:var(--bg-alt);
+  border:1px solid var(--border);
+  border-left:3px solid var(--red);
+  padding:16px 18px;
+}
+.prob-n{
+  font-size:1.4rem;
+  font-weight:800;
+  color:var(--red);
+  opacity:.25;
+  min-width:30px;
+  line-height:1.1;
+  flex-shrink:0;
+}
+.prob-item h4{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:5px;}
+.prob-item p{font-size:.8rem;color:var(--body);line-height:1.65;}
+
+/* ─────────────────────────────────────────
+   PIPELINE
+───────────────────────────────────────── */
+.pipeline{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px;
+  background:var(--bg-alt);
+  border:1px solid var(--border);
+  padding:16px;
+  margin-top:22px;
+}
+.pipe-step{
+  background:#fff;
+  border:1px solid var(--border-md);
+  padding:10px 12px;
+  text-align:center;
+  min-width:86px;
+}
+.pipe-step .pl{font-size:.65rem;font-weight:700;color:var(--navy);display:block;margin-top:3px;}
+.pipe-step .ps{font-size:.58rem;color:var(--muted);}
+.pipe-arrow{color:var(--border-md);font-size:.85rem;padding:0 2px;}
+
+/* ─────────────────────────────────────────
+   MARKET CIRCLES
+───────────────────────────────────────── */
+.market-row{
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:20px;
+  padding:28px 0 20px;
+}
+.mc{
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border:2px solid;
+}
+.mc.tam{width:190px;height:190px;background:#edf2ff;border-color:#93aedd;}
+.mc.sam{width:145px;height:145px;background:#f0f7f4;border-color:#7bbfaa;}
+.mc.som{width:108px;height:108px;background:#faf5eb;border-color:#c9a84c;}
+.mc .mval{font-size:1.3rem;font-weight:800;color:var(--navy);}
+.mc .mtag{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;}
+.mc .mdesc{font-size:.58rem;color:var(--muted);padding:0 10px;margin-top:2px;}
+.mc.tam .mtag{color:var(--navy-mid);}
+.mc.sam .mtag{color:#2e7d60;}
+.mc.som .mtag{color:#92690a;}
+
+/* ─────────────────────────────────────────
+   RESULTS STRIP
+───────────────────────────────────────── */
+.results{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-bottom:20px;
+}
+.rcard{
+  background:#fff;
+  padding:18px 12px;
+  text-align:center;
+}
+.rval{
+  font-size:1.55rem;
+  font-weight:800;
+  color:var(--navy);
+  display:block;
+  line-height:1;
+  margin-bottom:5px;
+}
+.rlbl{font-size:.65rem;color:var(--muted);line-height:1.4;}
+
+/* ─────────────────────────────────────────
+   QUOTE
+───────────────────────────────────────── */
+.quote{
+  background:var(--bg-alt);
+  border-left:3px solid var(--navy);
+  padding:18px 22px;
+  font-style:italic;
+  font-size:.875rem;
+  color:var(--body);
+  line-height:1.7;
+}
+.quote cite{display:block;margin-top:10px;font-style:normal;font-size:.75rem;color:var(--muted);font-weight:600;}
+
+/* ─────────────────────────────────────────
+   USE CASE SCENARIOS
+───────────────────────────────────────── */
+.scenario{
+  border:1px solid var(--border);
+  border-left:3px solid var(--navy);
+  background:var(--bg-alt);
+  padding:18px 20px;
+  margin-bottom:12px;
+}
+.scenario.alert-sec{border-left-color:var(--red);}
+.scenario.warn-sec{border-left-color:#92690a;}
+.scenario h4{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:10px;}
+.scenario h4 .tag{
+  font-size:.58rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:2px 7px;
+  border-radius:2px;
+  margin-left:8px;
+  vertical-align:middle;
+}
+.tag.crit{background:#fee2e2;color:var(--red);}
+.tag.ops{background:#dbeafe;color:#1d4ed8;}
+.tag.safe{background:#fef3c7;color:#92400e;}
+.slist{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.slist li{font-size:.8rem;color:var(--body);display:flex;gap:10px;line-height:1.55;}
+.sn{
+  width:18px;height:18px;border-radius:50%;
+  background:var(--navy);
+  color:#fff;
+  font-size:.58rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;
+}
+
+/* ─────────────────────────────────────────
+   TABLES
+───────────────────────────────────────── */
+.tbl{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.8rem;
+  border:1px solid var(--border);
+}
+.tbl thead tr{background:var(--navy);}
+.tbl th{
+  padding:10px 14px;
+  text-align:left;
+  font-size:.62rem;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:rgba(255,255,255,.85);
+  font-weight:600;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+.tbl th:last-child{border-right:none;}
+.tbl td{
+  padding:10px 14px;
+  border-bottom:1px solid var(--border);
+  border-right:1px solid var(--border);
+  color:var(--body);
+  background:#fff;
+}
+.tbl td:last-child{border-right:none;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td:first-child{font-weight:600;color:var(--navy);}
+.tbl tr.hl td{background:#f0f4fb;}
+.tbl tr.hl td:first-child{color:var(--blue-rule);}
+.ck{color:#2e7d60;font-weight:600;}
+.cx{color:var(--red);}
+.cp{color:#92690a;}
+
+/* ─────────────────────────────────────────
+   FINANCIAL GRID
+───────────────────────────────────────── */
+.fin-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-bottom:24px;
+}
+.fc{background:#fff;padding:18px 14px;text-align:center;}
+.fc.hd{background:var(--navy);padding:10px 14px;}
+.fc.hd .hdtxt{
+  font-size:.62rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:rgba(255,255,255,.7);
+}
+.fc .yr{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
+.fc .a{font-size:1.4rem;font-weight:800;color:var(--navy);display:block;line-height:1;}
+.fc .note{font-size:.65rem;color:var(--muted);margin-top:4px;}
+.fc-label{background:var(--bg-alt);padding:12px 14px;text-align:left;font-size:.78rem;font-weight:600;color:var(--navy);}
+.fc-data{background:#fff;padding:12px 14px;text-align:center;font-size:.78rem;color:var(--muted);}
+
+/* ─────────────────────────────────────────
+   FUND BARS
+───────────────────────────────────────── */
+.fbar{margin-bottom:14px;}
+.fbar:last-child{margin-bottom:0;}
+.fbar-top{display:flex;justify-content:space-between;margin-bottom:5px;font-size:.8rem;}
+.fbar-top .fn{font-weight:600;color:var(--navy);}
+.fbar-top .fp{font-weight:700;color:var(--navy);}
+.fbar-sub{font-size:.7rem;color:var(--muted);margin-bottom:5px;}
+.fbar-track{height:7px;background:var(--bg-alt);border:1px solid var(--border);border-radius:1px;overflow:hidden;}
+.fbar-fill{height:100%;background:var(--navy);}
+
+/* ─────────────────────────────────────────
+   GTM PHASES
+───────────────────────────────────────── */
+.phase{
+  display:flex;
+  gap:16px;
+  margin-bottom:14px;
+}
+.phase-n{
+  font-size:2rem;
+  font-weight:800;
+  color:var(--navy);
+  opacity:.1;
+  min-width:40px;
+  line-height:1;
+  flex-shrink:0;
+}
+.phase-card{
+  background:var(--bg-alt);
+  border:1px solid var(--border);
+  border-left:2px solid var(--navy-mid);
+  padding:16px 18px;
+  flex:1;
+}
+.phase-tag{
+  font-size:.6rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--blue-rule);
+  margin-bottom:5px;
+}
+.phase-card h4{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.phase-card p{font-size:.8rem;color:var(--body);line-height:1.65;}
+
+/* ─────────────────────────────────────────
+   ASK BLOCK
+───────────────────────────────────────── */
+.ask-wrap{
+  background:var(--navy);
+  padding:38px 36px;
+  text-align:center;
+  color:#fff;
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+}
+.ask-wrap::before{
+  content:'';
+  position:absolute;
+  width:300px;height:300px;
+  border-radius:50%;
+  border:60px solid rgba(255,255,255,.03);
+  top:-80px;right:-80px;
+}
+.ask-tag{
+  font-size:.62rem;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.45);
+  margin-bottom:10px;
+}
+.ask-amt{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;
+  font-weight:800;
+  color:#fff;
+  display:block;
+  line-height:1;
+  margin-bottom:6px;
+}
+.ask-range{font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:30px;}
+.ask-cols{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:rgba(255,255,255,.1);
+  max-width:480px;
+  margin:0 auto;
+}
+.ask-col{
+  background:rgba(255,255,255,.04);
+  padding:16px 8px;
+}
+.ask-pct{font-size:1.6rem;font-weight:800;color:#fff;display:block;line-height:1;margin-bottom:5px;}
+.ask-lbl{font-size:.6rem;color:rgba(255,255,255,.5);line-height:1.4;}
+
+/* ─────────────────────────────────────────
+   MILESTONE + OFFER CARDS
+───────────────────────────────────────── */
+.offer-card{
+  background:var(--bg-alt);
+  border:1px solid var(--border);
+  padding:20px;
+}
+.offer-card h3{font-size:.82rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px;}
+.offer-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.offer-list li{
+  font-size:.8rem;
+  color:var(--body);
+  display:flex;
+  gap:10px;
+  line-height:1.55;
+}
+.offer-list li::before{
+  content:'→';
+  color:var(--blue-rule);
+  font-weight:700;
+  flex-shrink:0;
+}
+
+/* ─────────────────────────────────────────
+   NOTE BOX
+───────────────────────────────────────── */
+.note-box{
+  background:var(--navy-lite);
+  border:1px solid #c4d3e8;
+  border-left:3px solid var(--navy);
+  padding:13px 16px;
+  font-size:.78rem;
+  color:var(--body);
+  margin-top:14px;
+  line-height:1.65;
+}
+.note-box strong{color:var(--navy);}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+.doc-footer{
+  background:var(--bg-alt);
+  border-top:2px solid var(--navy);
+  padding:22px 52px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+}
+.doc-footer .fl{
+  font-size:.9rem;
+  font-weight:700;
+  color:var(--navy);
+  font-family:'Playfair Display',serif;
+}
+.doc-footer .fr{font-size:.72rem;color:var(--muted);text-align:right;line-height:1.7;}
+.doc-footer a{color:var(--blue-rule);text-decoration:none;}
+.conf{
+  background:#fff;
+  border-top:1px solid var(--border);
+  padding:10px 52px;
+  font-size:.65rem;
+  color:var(--light);
+  text-align:center;
+  line-height:1.6;
+}
+
+/* ─────────────────────────────────────────
+   UTILITY
+───────────────────────────────────────── */
+.mt2{margin-top:8px;}
+.mt3{margin-top:12px;}
+.mt4{margin-top:16px;}
+.mt6{margin-top:22px;}
+
+</style>
+</head>
+<body>
+
+<!-- Save button (screen only) -->
+<div class="screen-only">
+  <button class="save-btn" onclick="window.print()">Save as PDF &rarr;</button>
+</div>
+
+<div class="doc">
+
+<!-- ══════════════════════════════════════
+     COVER
+══════════════════════════════════════ -->
+<div class="cover nopb">
+  <div class="cover-company">EyeSpot Vision Labs &nbsp;·&nbsp; Confidential Investor Brief</div>
+  <div class="cover-rule"></div>
+  <h1>Pre-Seed Investment&nbsp;<br>Memorandum</h1>
+  <p class="cover-sub">
+    EyeSpot Vision Labs is an enterprise AI video analytics platform that
+    converts existing CCTV infrastructure into an autonomous, real-time
+    security intelligence system — requiring zero new hardware investment.
+  </p>
+  <div class="cover-stats">
+    <div class="cs"><span class="cs-val">$50k</span><div class="cs-lbl">Pre-Seed Ask</div></div>
+    <div class="cs"><span class="cs-val">82%</span><div class="cs-lbl">Gross Margin at Scale</div></div>
+    <div class="cs"><span class="cs-val">$85B</span><div class="cs-lbl">Global TAM (2026)</div></div>
+  </div>
+  <div class="cover-footer">
+    <div class="cover-contact">
+      <div>admin@eyespotvisionlabs.in</div>
+      <div>vrajr1091@gmail.com</div>
+      <div>+91 91068 74601</div>
+    </div>
+    <div class="cover-badges">
+      <div class="badge">Pre-Seed Round &nbsp;·&nbsp; April 2026</div>
+      <div class="badge">Strictly Confidential</div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="body">
+
+<!-- ──────────────────────────────────────
+     1. EXECUTIVE SUMMARY
+────────────────────────────────────── -->
+<div class="sec nopb">
+  <div class="sec-num">Section 01</div>
+  <h2>Executive Summary</h2>
+  <p class="sec-lead">A concise overview of the business, its differentiation, and the opportunity being presented to investors.</p>
+
+  <div class="intro-box">
+    <p>
+      EyeSpot Video Analytics transforms passive CCTV networks into proactive, autonomous AI security systems
+      using state-of-the-art computer vision models — without requiring a single piece of new hardware.
+      The platform processes live RTSP camera feeds through a proprietary YOLOv8 + ByteTrack inference pipeline,
+      delivering sub-1.5-second alerts for weapons, shoplifting, compliance violations, and behavioral anomalies
+      directly to security teams.
+    </p>
+  </div>
+
+  <div class="g2">
+    <div class="info-card">
+      <h3>What We Do</h3>
+      <p>We plug into existing IP camera feeds and apply a multi-stage AI pipeline — object detection, persistent ID tracking, and behavior rule logic — to deliver real-time, actionable alerts rather than passive recordings reviewed after-the-fact.</p>
+    </div>
+    <div class="info-card">
+      <h3>Our Core Differentiator</h3>
+      <p>Unlike competitors that analyze isolated frames, EyeSpot tracks behavior over time across 100+ concurrent feeds using ByteTrack persistence. This enables intent-level threat deduction — distinguishing a browsing customer from an active shoplifter.</p>
+    </div>
+    <div class="info-card">
+      <h3>Business Model</h3>
+      <p>Enterprise SaaS at ₹2,000–2,800 per camera per month. No hardware revenue, no CAPEX dependency. A 100-camera mid-market client generates ₹2–2.8L MRR. Gross margins reach 82% at scale through a distributed inference architecture.</p>
+    </div>
+    <div class="info-card">
+      <h3>The Window of Opportunity</h3>
+      <p>Retail shrink is at record levels. GPU compute costs have declined 70% in three years. ByteTrack-class tracking accuracy has, for the first time, suppressed false positives below enterprise-acceptable thresholds — the critical prerequisite for real-world deployment.</p>
+    </div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- ──────────────────────────────────────
+     2. THE PROBLEM
+────────────────────────────────────── -->
+<div class="sec nopb pb">
+  <div class="sec-num">Section 02</div>
+  <h2>The Problem</h2>
+  <p class="sec-lead">Passive CCTV infrastructure is operationally and economically failing businesses at scale. Four compounding failures drive this crisis.</p>
+
+  <ul class="prob-list">
+    <li class="prob-item">
+      <div class="prob-n">01</div>
+      <div>
+        <h4>The Global Retail Shrink Epidemic</h4>
+        <p>Retailers lose over US$100 billion annually to theft, shoplifting, and organized retail crime. In India alone, shrinkage costs are estimated at over ₹8,000 crore per year. This is no longer an acceptable line-item write-off — for margin-thin retail businesses, it is an existential threat.</p>
+      </div>
+    </li>
+    <li class="prob-item">
+      <div class="prob-n">02</div>
+      <div>
+        <h4>Human Monitoring Fails at Scale</h4>
+        <p>Psychology research confirms that human operators watching 16 or more video feeds simultaneously lose attentional focus after just 22 minutes of continuous monitoring, missing over 95% of subtle behavioral cues. Cameras are only as effective as the sustained human attention behind them.</p>
+      </div>
+    </li>
+    <li class="prob-item">
+      <div class="prob-n">03</div>
+      <div>
+        <h4>Forensic-Only — Zero Preventive Capability</h4>
+        <p>Conventional CCTV captures evidence after a crime has already occurred. Security footage is reviewed hours or days after an incident, at which point the perpetrator is long gone. There exists no mechanism in legacy systems to identify and intervene at the precise moment an event unfolds.</p>
+      </div>
+    </li>
+    <li class="prob-item">
+      <div class="prob-n">04</div>
+      <div>
+        <h4>Siloed, Non-Communicating Systems</h4>
+        <p>Point-of-sale data, access control alarms, and CCTV feeds operate in completely separate silos. No unified intelligence layer exists to cross-correlate behavioral signals from multiple inputs and reliably predict high-risk incidents before they escalate.</p>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<div class="hr"></div>
+
+<!-- ──────────────────────────────────────
+     3. THE SOLUTION
+────────────────────────────────────── -->
+<div class="sec nopb">
+  <div class="sec-num">Section 03</div>
+  <h2>The Solution</h2>
+  <p class="sec-lead">EyeSpot deploys a software-only inference layer on top of existing camera infrastructure, transforming passive footage into structured, actionable security intelligence within hours of integration.</p>
+
+  <div class="g3">
+    <div class="info-card">
+      <h3>Weapon Detection</h3>
+      <p>Sub-second identification of exposed firearms with automated lockdown API triggers dispatched to security personnel in real time.</p>
+    </div>
+    <div class="info-card">
+      <h3>Shoplifting Prevention</h3>
+      <p>Analyzes arm, body, and pose mechanics to detect concealment gestures at the precise moment of the act — before the suspect can exit the premises.</p>
+    </div>
+    <div class="info-card">
+      <h3>Behavioral Intelligence</h3>
+      <p>Zone-based occupancy tracking, loitering detection, queue density monitoring, and configurable time-threshold staff absence alerts.</p>
+    </div>
+    <div class="info-card">
+      <h3>Staff Compliance</h3>
+      <p>Automatic detection of mobile phone use in restricted zones, mask mandate violations, and unauthorized access to sensitive areas.</p>
+    </div>
+    <div class="info-card">
+      <h3>Sub-1.5s Alert Latency</h3>
+      <p>From the moment of detection, a push notification reaches the loss prevention officer's mobile device before a suspect can exit an aisle.</p>
+    </div>
+    <div class="info-card">
+      <h3>Unified Dashboard</h3>
+      <p>React-based real-time command interface with live feeds, alert history, occupancy heatmaps, and configurable zone-drawing tools.</p>
+    </div>
+  </div>
+
+  <!-- PIPELINE -->
+  <p style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-top:26px;margin-bottom:8px;">Technology Pipeline</p>
+  <div class="pipeline">
+    <div class="pipe-step"><span style="font-size:.9rem;">&#9654;</span><span class="pl">RTSP Camera</span><span class="ps">Any IP Camera</span></div>
+    <div class="pipe-arrow">&#8594;</div>
+    <div class="pipe-step"><span style="font-size:.9rem;">&#9881;</span><span class="pl">OpenCV Ingest</span><span class="ps">Frame Streamer</span></div>
+    <div class="pipe-arrow">&#8594;</div>
+    <div class="pipe-step"><span style="font-size:.9rem;">&#9698;</span><span class="pl">YOLOv8 AI</span><span class="ps">Object Detection</span></div>
+    <div class="pipe-arrow">&#8594;</div>
+    <div class="pipe-step"><span style="font-size:.9rem;">&#11044;</span><span class="pl">ByteTrack</span><span class="ps">ID Persistence</span></div>
+    <div class="pipe-arrow">&#8594;</div>
+    <div class="pipe-step"><span style="font-size:.9rem;">&#9776;</span><span class="pl">Behavior Rules</span><span class="ps">Zone + Timeline</span></div>
+    <div class="pipe-arrow">&#8594;</div>
+    <div class="pipe-step"><span style="font-size:.9rem;">&#9650;</span><span class="pl">Alert Engine</span><span class="ps">WebSocket Push</span></div>
+    <div class="pipe-arrow">&#8594;</div>
+    <div class="pipe-step"><span style="font-size:.9rem;">&#9632;</span><span class="pl">Dashboard</span><span class="ps">Security Team</span></div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- ──────────────────────────────────────
+     4. MARKET OPPORTUNITY
+────────────────────────────────────── -->
+<div class="sec nopb pb">
+  <div class="sec-num">Section 04</div>
+  <h2>Market Opportunity</h2>
+  <p class="sec-lead">Physical security is undergoing a fundamental paradigm shift from passive recording to active AI intelligence. The addressable market is large and the timing is optimal.</p>
+
+  <div class="market-row">
+    <div class="mc tam">
+      <div class="mtag">TAM</div>
+      <div class="mval">$85B</div>
+      <div class="mdesc">Global Physical Security Market, 2026</div>
+    </div>
+    <div class="mc sam">
+      <div class="mtag">SAM</div>
+      <div class="mval">$15B</div>
+      <div class="mdesc">Retail AI &amp; Video Analytics Software</div>
+    </div>
+    <div class="mc som">
+      <div class="mtag">SOM</div>
+      <div class="mval">$250M</div>
+      <div class="mdesc">Mid-to-large retail, Pan-India &amp; APAC region</div>
+    </div>
+  </div>
+
+  <div class="g3 mt4">
+    <div class="info-card">
+      <h3>Shrink Budgets Expanding</h3>
+      <p>Loss prevention technology spending among large retail chains is growing over 20% year-on-year as organized retail crime reaches decade-high levels and shareholders demand technology responses over headcount increases.</p>
+    </div>
+    <div class="info-card">
+      <h3>Compute Economics Transformed</h3>
+      <p>Inference workloads that required a ₹40–50L server three years ago now run on ₹1.5–2L consumer-grade edge hardware. This makes sustainable per-camera SaaS pricing viable at enterprise scale for the first time.</p>
+    </div>
+    <div class="info-card">
+      <h3>AI Accuracy Threshold Crossed</h3>
+      <p>ByteTrack-class persistent tracking has suppressed false positive rates below enterprise-acceptable levels. This was the single largest technical barrier to broad retail AI deployment — and it has now been resolved.</p>
+    </div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- ──────────────────────────────────────
+     5. PROOF OF CONCEPT
+────────────────────────────────────── -->
+<div class="sec nopb">
+  <div class="sec-num">Section 05</div>
+  <h2>Architecture Validation &amp; Results</h2>
+  <p class="sec-lead">EyeSpot's pipeline was rigorously tested on a simulated 24-camera Metro retail store layout. The integration validated the use of only existing IP feeds — zero new cameras were simulated to be required.</p>
+
+  <div class="results">
+    <div class="rcard"><span class="rval">&lt;1.2s</span><div class="rlbl">Alert latency to LP officer mobile dashboard</div></div>
+    <div class="rcard"><span class="rval">94%+</span><div class="rlbl">Verified behavior identification accuracy rate</div></div>
+    <div class="rcard"><span class="rval">14 hrs</span><div class="rlbl">Weekly management review time recovered</div></div>
+    <div class="rcard"><span class="rval">4 mo.</span><div class="rlbl">Projected positive ROI break-even timeline</div></div>
+  </div>
+
+  <div class="quote">
+    "The jump from seeing a recorded video to a real-time alert around a suspect changes the entire dynamic of loss prevention. We went from recording the crime to having an opportunity to prevent it."
+    <cite>— Core Value Proposition for Loss Prevention</cite>
+  </div>
+
+  <div class="mt6">
+    <p style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:12px;">Operational Use Cases</p>
+
+    <div class="scenario alert-sec">
+      <h4>Shoplifting Concealment Detection <span class="tag crit">Critical</span></h4>
+      <ul class="slist">
+        <li><div class="sn">1</div><span>A customer enters a high-shrink aisle. ByteTrack assigns a persistent tracking ID and begins monitoring trajectory and dwell time.</span></li>
+        <li><div class="sn">2</div><span>YOLOv8 Pose estimation detects a scanning look-around followed by a rapid hand-to-pocket concealment gesture with high confidence.</span></li>
+        <li><div class="sn">3</div><span>Behavior engine correlates the pose event with an object delta and flags a CRITICAL alert — generated within 800 milliseconds.</span></li>
+        <li><div class="sn">4</div><span>LP officer receives a push notification: "CRITICAL — Concealment detected. Camera 4. Suspect in blue jacket." Interception occurs before exit.</span></li>
+      </ul>
+    </div>
+
+    <div class="scenario">
+      <h4>Queue Density and Checkout Optimization <span class="tag ops">Operational</span></h4>
+      <ul class="slist">
+        <li><div class="sn">1</div><span>Zone tracking logic continuously monitors the configured checkout bounding box, counting stationary persistent IDs in real time.</span></li>
+        <li><div class="sn">2</div><span>A WARNING-level event triggers when five or more persons remain stationary within the zone for over 120 consecutive seconds.</span></li>
+        <li><div class="sn">3</div><span>Store manager receives an alert: "Queue density threshold exceeded. Recommendation: Open Register 3." Customer satisfaction maintained.</span></li>
+      </ul>
+    </div>
+
+    <div class="scenario warn-sec">
+      <h4>Phone Usage in Restricted Equipment Zone <span class="tag safe">Safety</span></h4>
+      <ul class="slist">
+        <li><div class="sn">1</div><span>A forklift operator in a warehouse retrieves a mobile device while within a configured safety exclusion zone.</span></li>
+        <li><div class="sn">2</div><span>YOLOv8 identifies a `person` and `cell phone` bounding box intersection within the zone boundary at high confidence.</span></li>
+        <li><div class="sn">3</div><span>A timestamped evidence snapshot is auto-logged: "Safety Breach — Phone usage in restricted zone. Camera 7, 14:32:18."</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- ──────────────────────────────────────
+     6. COMPETITIVE LANDSCAPE
+────────────────────────────────────── -->
+<div class="sec nopb pb">
+  <div class="sec-num">Section 06</div>
+  <h2>Competitive Landscape</h2>
+  <p class="sec-lead">No existing solution combines full behavioral timeline intelligence, multi-threat detection, and zero hardware CAPEX in a single unified platform at EyeSpot's latency standard.</p>
+
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>Platform</th>
+        <th>Behavioral Timeline AI</th>
+        <th>Shoplifting Detection</th>
+        <th>Weapon Detection</th>
+        <th>Zero Hardware CAPEX</th>
+        <th>Sub-2s Alert</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hl">
+        <td>EyeSpot Vision Labs</td>
+        <td class="ck">Full coverage</td>
+        <td class="ck">Full coverage</td>
+        <td class="ck">Full coverage</td>
+        <td class="ck">Yes</td>
+        <td class="ck">&lt;1.5 seconds</td>
+      </tr>
+      <tr>
+        <td>Legacy VMS (Genetec / Milestone)</td>
+        <td class="cx">Not available</td>
+        <td class="cx">Not available</td>
+        <td class="cp">Add-on only</td>
+        <td class="cx">Hardware required</td>
+        <td class="cx">30–60 seconds</td>
+      </tr>
+      <tr>
+        <td>Boutique AI (ZeroEyes / Omnilert)</td>
+        <td class="cx">Not available</td>
+        <td class="cx">Not available</td>
+        <td class="ck">Weapons only</td>
+        <td class="cp">Partial</td>
+        <td class="cp">Variable</td>
+      </tr>
+      <tr>
+        <td>Retail Analytics SaaS</td>
+        <td class="cp">Heatmaps only</td>
+        <td class="cx">Not available</td>
+        <td class="cx">Not available</td>
+        <td class="cp">Partial</td>
+        <td class="cx">Batch processing</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="hr"></div>
+
+<!-- ──────────────────────────────────────
+     7. FINANCIAL PROJECTIONS
+────────────────────────────────────── -->
+<div class="sec nopb">
+  <div class="sec-num">Section 07</div>
+  <h2>Financial Projections</h2>
+  <p class="sec-lead">Conservative, bottom-up revenue projections based on per-camera SaaS subscription pricing. Gross margins expand to 82% at scale through zero marginal hardware cost and distributed inference architecture.</p>
+
+  <div class="fin-grid">
+    <div class="fc hd"><div class="hdtxt">Metric</div></div>
+    <div class="fc hd"><div class="hdtxt">Year 1</div></div>
+    <div class="fc hd"><div class="hdtxt">Year 2</div></div>
+    <div class="fc hd"><div class="hdtxt">Year 3</div></div>
+
+    <div class="fc-label">Annual Recurring Revenue</div>
+    <div class="fc"><span class="a">$500K</span><div class="note">Pilots + Early Adopters</div></div>
+    <div class="fc"><span class="a">$2.5M</span><div class="note">Sales Scale + VMS Partners</div></div>
+    <div class="fc"><span class="a">$12M</span><div class="note">Multi-Sector Expansion</div></div>
+
+    <div class="fc-label">Primary Focus</div>
+    <div class="fc-data">Secure 5 retail pilots</div>
+    <div class="fc-data">VMS channel integrations</div>
+    <div class="fc-data">Retail + Corporate + Public Sector</div>
+
+    <div class="fc-label">Gross Margin</div>
+    <div class="fc-data">~55%</div>
+    <div class="fc-data">~70%</div>
+    <div class="fc-data">82%</div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- ──────────────────────────────────────
+     8. PRICING MODEL
+────────────────────────────────────── -->
+<div class="sec nopb">
+  <div class="sec-num">Section 08</div>
+  <h2>Pricing Model</h2>
+  <p class="sec-lead">Simple, transparent per-camera SaaS subscription with a structured tier upgrade path from pilot through enterprise.</p>
+
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>Tier</th>
+        <th>Target Client</th>
+        <th>Max Cameras</th>
+        <th>Price / Camera / Month</th>
+        <th>Included Features</th>
+        <th>Support SLA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Pilot / PoC</td>
+        <td>Any — Trial</td>
+        <td>Scoped</td>
+        <td>₹2,500 flat / month</td>
+        <td>Full feature access — 30 days</td>
+        <td>Direct engineer access</td>
+      </tr>
+      <tr>
+        <td>Pro</td>
+        <td>Small business</td>
+        <td>Up to 25</td>
+        <td>₹2,800 per camera</td>
+        <td>Theft detection, UI dashboard</td>
+        <td>Email — 48 hr SLA</td>
+      </tr>
+      <tr>
+        <td>Business</td>
+        <td>Mid-market retail</td>
+        <td>Up to 100</td>
+        <td>₹2,200 per camera</td>
+        <td>All threat models, webhooks, reports</td>
+        <td>Phone &amp; email — 24 hr SLA</td>
+      </tr>
+      <tr>
+        <td>Enterprise</td>
+        <td>Large retail chains</td>
+        <td>Unlimited</td>
+        <td>Custom pricing</td>
+        <td>Custom models, sharding, direct API</td>
+        <td>Dedicated CSM — 4 hr SLA</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note-box mt3">
+    <strong>Revenue Illustration:</strong> A single mid-market retailer with 100 cameras on the Business tier generates
+    <strong>₹2.2L MRR / ₹26.4L ARR</strong> per client. Acquiring 10 such clients achieves
+    <strong>₹2.64 Cr ARR</strong> — in line with our Year 2 projections.
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- ──────────────────────────────────────
+     9. GO-TO-MARKET STRATEGY
+────────────────────────────────────── -->
+<div class="sec nopb pb">
+  <div class="sec-num">Section 09</div>
+  <h2>Go-to-Market Strategy</h2>
+  <p class="sec-lead">A disciplined, three-phase GTM approach designed to convert pilots into case studies, and case studies into scalable channel revenue.</p>
+
+  <div class="phase">
+    <div class="phase-n">01</div>
+    <div class="phase-card">
+      <div class="phase-tag">Months 1–6 &nbsp;·&nbsp; Pilot Activation</div>
+      <h4>Win Irrefutable Case Studies</h4>
+      <p>Activate 3–5 regional retail chain pilots with dedicated engineer support. Each deployment is designed to produce a concrete, ROI-verified case study — the primary sales asset for every subsequent enterprise conversation. Priority verticals: electronics, pharmacy, and fashion retail.</p>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="phase-n">02</div>
+    <div class="phase-card">
+      <div class="phase-tag">Months 7–14 &nbsp;·&nbsp; Platform Integrations</div>
+      <h4>VMS Marketplace Partnerships</h4>
+      <p>Partner with leading Video Management System providers (Milestone, Genetec, Avigilon) for native marketplace listings. These partnerships expose EyeSpot to their combined install base of 10,000+ enterprise deployments — creating a distribution channel with near-zero marginal customer acquisition cost.</p>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="phase-n">03</div>
+    <div class="phase-card">
+      <div class="phase-tag">Months 15–24 &nbsp;·&nbsp; Channel Scale</div>
+      <h4>Security Integrator VAR Channel</h4>
+      <p>Activate a Value Added Reseller program with physical security installation firms that already hold multi-year camera installation contracts with enterprise clients. EyeSpot becomes a software add-on at the point of hardware deployment — generating recurring SaaS revenue through a self-funding channel that scales without additional headcount.</p>
+    </div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- ──────────────────────────────────────
+     10. THE ASK
+────────────────────────────────────── -->
+<div class="sec nopb">
+  <div class="sec-num">Section 10</div>
+  <h2>The Investment Opportunity</h2>
+  <p class="sec-lead">We are seeking early-stage capital partners who understand enterprise SaaS cycles and the transformative scale of applied computer vision in physical security infrastructure.</p>
+
+  <div class="ask-wrap">
+    <div class="ask-tag">Pre-Seed Round Target</div>
+    <span class="ask-amt">$50,000 USD</span>
+    <div class="ask-range">12–18 months of operational runway &nbsp;·&nbsp; Strategic investors welcome</div>
+    <div class="ask-cols">
+      <div class="ask-col"><span class="ask-pct">45%</span><div class="ask-lbl">Engineering &amp; R&amp;D</div></div>
+      <div class="ask-col"><span class="ask-pct">35%</span><div class="ask-lbl">Sales &amp; Marketing</div></div>
+      <div class="ask-col"><span class="ask-pct">20%</span><div class="ask-lbl">Operations &amp; Legal</div></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="offer-card">
+      <h3>18-Month Milestones</h3>
+      <ul class="offer-list">
+        <li>5 signed retail pilot contracts converted to recurring revenue</li>
+        <li>2 VMS marketplace integration partnerships executed</li>
+        <li>AI pipeline hardened to a verified zero false-positive rate</li>
+        <li>₹1 Crore ARR run rate achieved by month 18</li>
+        <li>Series A raise initiated upon milestone completion</li>
+      </ul>
+    </div>
+    <div class="offer-card">
+      <h3>What We Offer Investors</h3>
+      <ul class="offer-list">
+        <li>Board observer seat available at pre-seed level</li>
+        <li>Full access to live pipeline demos and active deployments</li>
+        <li>Pro-rata rights for participation in the Seed round</li>
+        <li>Strategic introductions to retail LP networks welcomed and reciprocated</li>
+        <li>Quarterly investor updates with detailed unit economics reporting</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- fund bars -->
+  <div class="info-card mt4">
+    <h3>Allocation of Pre-Seed Capital</h3>
+    <div class="mt4">
+      <div class="fbar">
+        <div class="fbar-top"><span class="fn">Engineering &amp; R&amp;D</span><span class="fp">45%</span></div>
+        <div class="fbar-sub">AI pipeline refinement, GPU optimization, zero false-positive hardening</div>
+        <div class="fbar-track"><div class="fbar-fill" style="width:45%;"></div></div>
+      </div>
+      <div class="fbar">
+        <div class="fbar-top"><span class="fn">Sales &amp; Marketing</span><span class="fp">35%</span></div>
+        <div class="fbar-sub">Pilot acquisition, B2B enterprise sales, trade show presence</div>
+        <div class="fbar-track"><div class="fbar-fill" style="width:35%;"></div></div>
+      </div>
+      <div class="fbar">
+        <div class="fbar-top"><span class="fn">Operations &amp; Legal</span><span class="fp">20%</span></div>
+        <div class="fbar-sub">IP protection, VMS partnership agreements, cloud infrastructure</div>
+        <div class="fbar-track"><div class="fbar-fill" style="width:20%;"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- ──────────────────────────────────────
+     VISION
+────────────────────────────────────── -->
+<div class="sec nopb">
+  <div class="sec-num">Closing Statement</div>
+  <h2>Vision</h2>
+  <div class="quote" style="font-size:.9rem;">
+    "Our goal is straightforward: in five years, every security camera in the world will be backed by AI intelligence. Eight hundred million cameras are deployed globally today, generating footage that no human workforce can meaningfully review. EyeSpot is the intelligence layer that makes that footage actionable — for the first time in the history of physical security."
+    <cite>— EyeSpot Vision Labs, Founding Team</cite>
+  </div>
+</div>
+
+</div><!-- /body -->
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div class="fl">EyeSpot Vision Labs</div>
+  <div class="fr">
+    <div><a href="mailto:admin@eyespotvisionlabs.in">admin@eyespotvisionlabs.in</a></div>
+    <div><a href="mailto:vrajr1091@gmail.com">vrajr1091@gmail.com</a></div>
+    <div>+91 91068 74601</div>
+  </div>
+</div>
+
+<div class="conf">
+  This document is strictly confidential and intended solely for the named recipient. It contains proprietary and commercially sensitive information of EyeSpot Vision Labs.
+  Redistribution or disclosure to any third party without prior written consent is strictly prohibited. &nbsp;|&nbsp; &copy; 2026 EyeSpot Vision Labs. All rights reserved.
+</div>
+
+</div><!-- /doc -->
+</body>
+</html>

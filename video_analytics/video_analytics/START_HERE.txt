@@ -75,7 +75,7 @@ This will:
 Your database has 3 users:
 
 1. admin@eyespot.com (SuperAdmin) - Password: admin123
-2. admin1@sunpharma.com (Admin) - Password: Unknown
+2. admin1@demo.com (Admin) - Password: Unknown
 3. admin12@gfuturetech.com (Admin) - Password: Unknown
 
 To find passwords for other users, run:

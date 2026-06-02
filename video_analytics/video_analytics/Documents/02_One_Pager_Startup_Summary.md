@@ -30,6 +30,6 @@ EyeSpot transforms these cameras into proactive AI systems without requiring new
 - Shrinkage is heavily trending upwards, prioritizing budgets in LP (Loss Prevention) technology.
 
 ## **The Ask**
-**$1.5M Seed Financing**
+**$50,000 USD Pre-Seed Financing**
 - **Use:** R&D Pipeline refinement (45%), B2B Enterprise Sales (35%), Operations (20%)
 - **Target:** Scale ARR to $2.5M within 18 months via pilot conversions and channel partnerships.

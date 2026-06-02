@@ -10,11 +10,21 @@ services:
       - "8000:8000"
     volumes:
       - ./video_analytics/backend/alert_images:/app/alert_images
+      - ./video_analytics/backend/alert_videos:/app/alert_videos
       - ./video_analytics/backend/security_system.db:/app/security_system.db
     environment:
       - DEBUG=false
       - DATABASE_URL=sqlite+aiosqlite:////app/security_system.db
       - SECRET_KEY=${SECRET_KEY:-your-default-secret-key}
+      - DETECTION_DEVICE=${DETECTION_DEVICE:-cuda}
+      - SHOPLIFTING_DEVICE=${SHOPLIFTING_DEVICE:-cuda}
+      - SHOPLIFTING_BACKEND_ORDER=${SHOPLIFTING_BACKEND_ORDER:-engine,pt,onnx}
+      - EYESPOT_MODEL_BACKEND_ORDER=${EYESPOT_MODEL_BACKEND_ORDER:-engine,pt,onnx}
+      - ENABLE_CAMERA_PROCESSING=${ENABLE_CAMERA_PROCESSING:-true}
+      - AUTO_START_RTSP=${AUTO_START_RTSP:-true}
+      - CAMERA_READ_FPS_LIMIT=${CAMERA_READ_FPS_LIMIT:-8}
+      - CAMERA_MAX_READ_FAILURES=${CAMERA_MAX_READ_FAILURES:-15}
+      - CAMERA_MAX_RECONNECT_ATTEMPTS=${CAMERA_MAX_RECONNECT_ATTEMPTS:-30}
     restart: always
 
   frontend:

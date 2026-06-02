@@ -1,0 +1,88 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.env
+.venv/
+
+# Secrets / env files (keep .env.example)
+video_analytics/backend/.env
+video_analytics/backend/.env.cloud
+video_analytics/backend/.env.production
+
+# Database (large, sensitive)
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Large model weights (too big for GitHub)
+*.pt
+*.pth
+*.onnx
+*.engine
+*.caffemodel
+
+# Alert images (generated at runtime)
+video_analytics/backend/alert_images/
+video_analytics/backend/pending_reviews/
+video_analytics/backend/training_data/
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Frontend build output (regenerate with npm run build)
+video_analytics/frontend/dist/
+video_analytics/frontend/node_modules/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+debug_log.txt
+
+# Temp files
+*.tmp
+*.temp
+openapi_temp.json
+
+# Python cache in backend
+video_analytics/backend/app/**/__pycache__/
+video_analytics/backend/__pycache__/
+
+# Runs/outputs from training
+video_analytics/backend/runs/
+video_analytics/detect/auto_training/
+
+# Keep these (needed for setup)
+!video_analytics/backend/.env.example
+!video_analytics/backend/requirements.txt
